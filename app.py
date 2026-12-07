@@ -14,12 +14,12 @@ def main():
     parser = argparse.ArgumentParser(description="Real-time watchlist detection pipeline")
     parser.add_argument("--source", default="0", help="Camera index or video file path")
     parser.add_argument("--watchlist", default="watchlist", help="Directory of subject folders")
-    parser.add_argument("--threshold", type=float, default=0.72, help="Match correlation threshold")
+    parser.add_argument("--threshold", type=float, default=18.0, help="Max LBPH Chi-Square distance for a match")
     parser.add_argument("--cooldown", type=int, default=10, help="Seconds between repeat alerts")
     parser.add_argument("--headless", action="store_true", help="Run without GUI preview window")
     args = parser.parse_args()
 
-    matcher = WatchlistMatcher(args.watchlist, score_threshold=args.threshold)
+    matcher = WatchlistMatcher(args.watchlist, max_distance=args.threshold)
     alerts = AlertManager(cooldown_sec=args.cooldown)
     stream = VideoStream(parse_source(args.source)).start()
 
